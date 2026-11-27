@@ -87,6 +87,7 @@ def create_config(
     batch_size: int = 8,
     num_epochs: int = 1,
     num_steps: int = 100,
+    use_n2v2: bool = False,
     num_channels: int | None = None,
     augmentations: list = ["x_flip", "y_flip", "rotate_90"],
     n_val_patches: int = 15,
@@ -103,6 +104,7 @@ def create_config(
         batch_size=batch_size,
         num_epochs=num_epochs,
         num_steps=num_steps,
+        use_n2v2=use_n2v2,
         n_channels=num_channels,
         augmentations=augmentations,
         n_val_patches=n_val_patches,
@@ -179,6 +181,7 @@ def train(task: Task | None = None):
     batch_size = globals().get("batch_size", 8)
     num_epochs = globals().get("num_epochs", 1)
     num_steps = globals().get("num_steps", 100)
+    use_n2v2 = globals().get("use_n2v2", False)
 
     input_image: NDArray | None = globals().get("input_image")
     if input_image is not None:
@@ -213,6 +216,7 @@ def train(task: Task | None = None):
         num_epochs=num_epochs,
         num_steps=num_steps,
         num_channels=num_channels,
+        use_n2v2=use_n2v2,
         augmentations=["x_flip", "y_flip", "rotate_90"],
         n_val_patches=15,
         normalization="mean_std",

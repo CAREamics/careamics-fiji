@@ -34,6 +34,7 @@ public class MainGUI extends JFrame {
     protected JSpinner batchSizeSpin;
     protected JSpinner numEpochsSpin;
     protected JSpinner numStepsSpin;
+    protected JCheckBox n2v2CheckBox;
     protected JProgressBar trainProgressBar;
     protected JProgressBar valProgressBar;
     protected JButton trainButton;
@@ -160,6 +161,7 @@ public class MainGUI extends JFrame {
         config.batchSize = (Integer) this.batchSizeSpin.getValue();
         config.numEpochs = (Integer) this.numEpochsSpin.getValue();
         config.numSteps = (Integer) this.numStepsSpin.getValue();
+        config.useN2V2 = this.n2v2CheckBox.isSelected();
         // axes
         config.axes = this.axesCombobox.getSelectedItem().toString().toUpperCase();
         // patch size
@@ -352,6 +354,10 @@ public class MainGUI extends JFrame {
         // Number of Steps
         this.numStepsSpin = new JSpinner(new SpinnerNumberModel(100, 1, 999, 1));
         addField(configPanel, gbc, "Number of Steps:", this.numStepsSpin, 7);
+
+        // n2v2 checkbox
+        this.n2v2CheckBox = new JCheckBox("");
+        addField(configPanel, gbc, "Use n2v2:", this.n2v2CheckBox, 8);
         
         return configPanel;
     }

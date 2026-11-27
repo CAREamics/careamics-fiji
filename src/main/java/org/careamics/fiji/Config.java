@@ -11,6 +11,7 @@ public class Config {
     public int batchSize;
     public int numEpochs;
     public int numSteps;
+    public boolean useN2V2;
     public String[] augmentations;
     public Integer numChannels;  // can be null if not specified
     public String trainSource;
@@ -28,6 +29,7 @@ public class Config {
         int batchSize,
         int numEpochs,
         int numSteps,
+        boolean useN2V2,
         Integer numChannels,
         String[] augmentations,
         String trainSource,
@@ -40,6 +42,7 @@ public class Config {
         this.batchSize = batchSize;
         this.numEpochs = numEpochs;
         this.numSteps = numSteps;
+        this.useN2V2 = useN2V2;
         this.numChannels = numChannels;
         this.trainSource = trainSource;
         this.fromDisk = fromDisk;
@@ -55,6 +58,7 @@ public class Config {
         dict.put("num_epochs", numEpochs);
         dict.put("num_steps", numSteps);
         // dict.put("augmentations", augmentations);
+        dict.put("use_n2v2", useN2V2);
         dict.put("num_channels", numChannels);
         dict.put("train_source", trainSource);
         dict.put("from_disk", fromDisk);
@@ -71,6 +75,7 @@ public class Config {
                 ", batchSize=" + batchSize +
                 ", numEpochs=" + numEpochs +
                 ", numSteps=" + numSteps +
+                ", useN2V2=" + useN2V2 + 
                 ", augmentations=" + java.util.Arrays.toString(augmentations) +
                 ", numChannels=" + numChannels +
                 ", trainSource='" + trainSource + '\'' +
