@@ -1,10 +1,10 @@
 package org.careamics.fiji.gui;
 
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
-import java.util.Map;
 import java.awt.*;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 import javax.swing.*;
 import javax.swing.filechooser.FileNameExtensionFilter;
@@ -210,18 +210,47 @@ public class MainGUI extends JFrame {
     }
 
     protected JPanel createTitlePanel() {
-        // Create the title panel
-        JPanel titlePanel = new JPanel();
-        
-        titlePanel.setBackground(Color.decode("#2a343d"));        
+        // banner image
         ImageIcon banner = new ImageIcon(getClass().getClassLoader().getResource("banner_careamics.png"));
         int w = banner.getIconWidth();
         int h = banner.getIconHeight();
         
-        JLabel titleLabel = new JLabel(banner, SwingConstants.CENTER);
+        // Create the title panel
+        JPanel titlePanel = new JPanel();
+        titlePanel.setBackground(Color.decode("#2a343d"));        
         titlePanel.setPreferredSize(new Dimension(w, h));
-        titlePanel.setLayout(new BorderLayout());
-        titlePanel.add(titleLabel, BorderLayout.CENTER);
+        titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.PAGE_AXIS));
+        
+        JLabel titleLabel = new JLabel(banner, SwingConstants.CENTER);
+        titlePanel.add(titleLabel);
+        
+        // help button
+        URI helpUrl = null;
+        try {
+            helpUrl = new URI("https://imagej.net/plugins/careamics/index");
+        } catch (URISyntaxException e) {
+            e.printStackTrace();
+        }
+        final URI documentationUrl = helpUrl;
+        JButton helpButton = new JButton("❔ Help");
+        helpButton.setOpaque(false);
+        helpButton.setContentAreaFilled(false);
+        helpButton.setBorderPainted(false);
+        helpButton.setFocusPainted(false);
+        helpButton.setForeground(Color.WHITE);
+        helpButton.setRolloverEnabled(true);
+        helpButton.getModel().addChangeListener(e -> {
+            boolean over = helpButton.getModel().isRollover();
+            helpButton.setFocusPainted(over);
+        });
+        helpButton.addActionListener(e -> {
+            try {
+                java.awt.Desktop.getDesktop().browse(documentationUrl);
+            } catch (Exception ex) {
+                ex.printStackTrace();
+            }
+        });
+        titlePanel.add(helpButton);
 
         return titlePanel;
     }
@@ -357,7 +386,7 @@ public class MainGUI extends JFrame {
 
         // n2v2 checkbox
         this.n2v2CheckBox = new JCheckBox("");
-        addField(configPanel, gbc, "Use n2v2:", this.n2v2CheckBox, 8);
+        addField(configPanel, gbc, "Use N2V2:", this.n2v2CheckBox, 8);
         
         return configPanel;
     }
