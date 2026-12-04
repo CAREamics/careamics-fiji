@@ -78,7 +78,6 @@ public class N2V extends DynamicCommand implements Initializable {
         final ImageJ ij = new ImageJ();
         ij.ui().showUI();
 		IJ.openImage("/Users/mehdi.seifi/tmp_data/val.tif").show();
-        IJ.openImage("/Users/mehdi.seifi/tmp_data/rgb_stack.tif").show();
         
         try (Context context = new Context()) {
             final N2V plugin = new N2V();
@@ -489,8 +488,8 @@ public class N2V extends DynamicCommand implements Initializable {
             
             final Environment env = Appose.uv()
                 .python("3.11")
-                .include("appose>=0.12.0", "careamics==0.3.5")
-                // .include("pydantic==2.13.3")
+                .include("appose>=0.12.0")
+                .include("git+https://github.com/CAREamics/careamics.git")
                 .include("git+https://github.com/CAREamics/careamics-appose.git")
                 .name("appose_careamics_env")
                 .base(env_dir)
