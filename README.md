@@ -14,10 +14,4 @@ Also, check [here](https://imagej.net/imagej-wiki-static/Installing_3rd_party_pl
 
 
 ### How to use
-#### Training
-![training](assets/training.png)
-
-<br>
-
-#### prediction
-![prediction](assets/prediction.png)
+Please check the wiki pages here: [CAREamics Fiji Plugin Documentation](https://imagej.net/plugins/careamics/index)
