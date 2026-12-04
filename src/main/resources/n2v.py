@@ -81,6 +81,7 @@ def get_prediction_dir(pred_data: str) -> Path:
 
 
 def create_config(
+    experiment_name: str,
     data_type: Literal["array", "tiff", "zarr", "czi", "custom"] = "array",
     axes: str = "YX",
     patch_size: list[int] = [64, 64],
@@ -97,7 +98,7 @@ def create_config(
 ) -> Configuration:
     # for creating n2v config from given config parameters
     config = create_advanced_n2v_config(
-        experiment_name="n2v_appose",
+        experiment_name=experiment_name,
         data_type=data_type,
         axes=axes,
         patch_size=patch_size,
@@ -162,6 +163,8 @@ def create_cover_image(input_array: np.ndarray, output_array: np.ndarray) -> str
 
 def get_model_specs(careamist: CAREamist) -> dict | None:
     name = careamist.config.get_algorithm_friendly_name()
+    if len(name) < 5:
+        name += "_" + careamist.config.experiment_name
     description = careamist.config.get_algorithm_description()
     citation = careamist.config.get_algorithm_citations()
     references = careamist.config.get_algorithm_references()
@@ -176,6 +179,7 @@ def get_model_specs(careamist: CAREamist) -> dict | None:
 
 def train(task: Task | None = None):
     # get input parameters from appose
+    experiment_name = globals().get("experiment_name")
     axes = transpose_axes(globals().get("axes", "YX"))
     patch_size = globals().get("patch_size", [64, 64])
     batch_size = globals().get("batch_size", 8)
@@ -209,6 +213,7 @@ def train(task: Task | None = None):
 
     # config
     config = create_config(
+        experiment_name=experiment_name,
         data_type=data_type,
         axes=axes,
         patch_size=patch_size,
