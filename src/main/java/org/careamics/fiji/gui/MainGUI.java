@@ -93,7 +93,7 @@ public class MainGUI extends JFrame {
         this.tabbedPane.addTab("Prediction", createPredictionPanel());
         this.tabbedPane.addTab("Export", createExportPanel());
         // disable the export tab initially
-        tabbedPane.setEnabledAt(2, false); 
+        tabbedPane.setEnabledAt(2, false);
         gbc.gridy++;
         gbc.weighty = 1.0;
         mainPanel.add(tabbedPane, gbc);
@@ -156,6 +156,18 @@ public class MainGUI extends JFrame {
     }
 
     protected Config createTrainConfig() {
+        // validate the experiment name
+        String experimentName = this.experimentNameField.getText();
+        if (!experimentName.matches("[\\w\\- ]+")) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Invalid experiment name. It must only contain letters, numbers, underscores, dashes and spaces.",
+                "Invalid Experiment Name",
+                JOptionPane.ERROR_MESSAGE
+            );
+            return null;
+        }
+
         Config config = new Config();
         config.experimentName = this.experimentNameField.getText();
         config.batchSize = (Integer) this.batchSizeSpin.getValue();
@@ -218,7 +230,7 @@ public class MainGUI extends JFrame {
         // Create the title panel
         JPanel titlePanel = new JPanel();
         titlePanel.setBackground(Color.decode("#2a343d"));        
-        titlePanel.setPreferredSize(new Dimension(w, h));
+        titlePanel.setPreferredSize(new Dimension(w, h + 70));
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.PAGE_AXIS));
         
         JLabel titleLabel = new JLabel(banner, SwingConstants.CENTER);
@@ -622,10 +634,13 @@ public class MainGUI extends JFrame {
     private void setButtonActions() {
         // train
         this.trainButton.addActionListener(e -> {
+            this.config = createTrainConfig();
+            if (this.config == null) {
+                return;
+            }
             this.trainButton.setEnabled(false);
             this.trainStopButton.setEnabled(true);
-        
-            this.config = createTrainConfig();
+            tabbedPane.setEnabledAt(2, false);
             // dispatch the config event
             this.firePropertyChange(START_TRAINING, null, this.config);
         });
