@@ -20,6 +20,7 @@ public class ExportDialog extends JDialog {
     public static final String BMZ_EXPORT = "BMZ_EXPORT";
 
     public static final String MODEL_NAME = "model_name";
+    public static final String BMZ_MODEL_NAME = "bmz_model_name";
     public static final String GENERAL_DESCRIPTION = "general_description";
     public static final String DATA_DESCRIPTION = "data_description";
     public static final String AUTHORS = "authors";
@@ -269,7 +270,7 @@ public class ExportDialog extends JDialog {
         }
 
         HashMap<String, Object> formData = new HashMap<>();
-        formData.put(MODEL_NAME, nameTextField.getText());
+        formData.put(BMZ_MODEL_NAME, nameTextField.getText());
         formData.put(GENERAL_DESCRIPTION, descriptionTextArea.getText());
         formData.put(DATA_DESCRIPTION, dataDescriptionTextArea.getText());
         formData.put(COVER_IMAGE, coverImage);

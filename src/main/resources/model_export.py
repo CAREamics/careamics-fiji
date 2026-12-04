@@ -7,7 +7,7 @@ from careamics.model_io import export_to_bmz
 
 CHECKPOINT_PATH = "checkpoint_path"
 EXPORT_PATH = "export_path"
-MODEL_NAME = "model_name"
+MODEL_NAME = "bmz_model_name"
 GENERAL_DESCRIPTION = "general_description"
 DATA_DESCRIPTION = "data_description"
 AUTHORS = "authors"
@@ -89,17 +89,16 @@ def export_model(export_type: str) -> bool:
             input_array = np.load(globals().get(SAMPLE_INPUT))
             output_array = np.load(globals().get(SAMPLE_OUTPUT))
             authors = globals().get(AUTHORS)
-            log(f"authors: {type(authors)}, {type(authors[0])}")
-            log(authors)
+            model_name = globals().get(MODEL_NAME)
             # export
             export_to_bmz(
                 model=careamist.model,
                 config=careamist.config,
                 path_to_archive=export_path,
-                model_name=globals().get(MODEL_NAME),
+                model_name=model_name,
                 general_description=globals().get(GENERAL_DESCRIPTION),
                 data_description=globals().get(DATA_DESCRIPTION),
-                authors=globals().get(AUTHORS),
+                authors=authors,
                 covers=[globals().get(COVER_IMAGE)],
                 input_array=input_array,
                 output_array=output_array,
