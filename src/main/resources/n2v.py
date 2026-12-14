@@ -59,7 +59,14 @@ def transpose_axes(axes: str) -> str:
     return _axes
 
 
-def get_data_type(data_source: str) -> Literal["tiff", "zarr", "czi", "custom"]:
+def get_data_type(
+    data_source: str,
+) -> Literal[
+    "tiff",
+    "zarr",
+    "czi",
+    "custom",
+]:
     suffix = Path(data_source).suffix.lower()
     if suffix in [".tif", ".tiff"]:
         return "tiff"
@@ -93,7 +100,12 @@ def create_config(
     augmentations: list = ["x_flip", "y_flip", "rotate_90"],
     n_val_patches: int = 15,
     in_memory: bool | None = None,
-    normalization: Literal["mean_std", "min_max", "quantile", "none"] = "mean_std",
+    normalization: Literal[
+        "mean_std",
+        "min_max",
+        "quantile",
+        "none",
+    ] = "mean_std",
     seed: int = SEED,
 ) -> Configuration:
     # for creating n2v config from given config parameters
@@ -131,9 +143,10 @@ def get_sample_input_output(careamist: CAREamist) -> tuple:
     dataset: CareamicsDataset = careamist.trainer.datamodule.val_dataset
     img_region: ImageRegionData = dataset[0][0]
     sample_input = dataset.normalization.denormalize(
-        torch.from_numpy(img_region.data)
+        torch.from_numpy(img_region.data[None, ...])
     ).numpy()
-    # make sure the input array has the correct number of dims according to the axes
+    # make sure the input array has the correct number of dims
+    # according to the axes
     dim_diff = sample_input.ndim - len(careamist.config.data_config.axes)
     if dim_diff > 0:
         sample_input = np.squeeze(sample_input, axis=tuple(range(dim_diff)))
@@ -147,14 +160,21 @@ def get_sample_input_output(careamist: CAREamist) -> tuple:
     )
 
     output_array = reshape_array(
-        np.concatenate(sample_output, axis=0), careamist.config.data_config.axes
+        np.concatenate(sample_output, axis=0),
+        careamist.config.data_config.axes,
     )
-    input_array = reshape_array(sample_input, careamist.config.data_config.axes)
+    input_array = reshape_array(
+        sample_input,
+        careamist.config.data_config.axes,
+    )
 
     return input_array, output_array
 
 
-def create_cover_image(input_array: np.ndarray, output_array: np.ndarray) -> str:
+def create_cover_image(
+    input_array: np.ndarray,
+    output_array: np.ndarray,
+) -> str:
     create_cover(WORK_DIR, input_array, output_array)
     cover_image_path = WORK_DIR / "cover.png"
 
@@ -204,11 +224,11 @@ def train(task: Task | None = None):
     elif num_channels is None:
         # drop C from axes
         axes = axes.replace("C", "")
-        # raise ValueError("Number of channels must be specified if 'C' is in axes.")
 
     log(
-        f"axes: {axes}, num_channels: {num_channels}, patch_size: {patch_size}, "
-        f"batch_size: {batch_size}, num_epochs: {num_epochs}, num_steps: {num_steps}"
+        f"axes: {axes}, num_channels: {num_channels}, "
+        f"patch_size: {patch_size}, batch_size: {batch_size}, "
+        f"num_epochs: {num_epochs}, num_steps: {num_steps}"
     )
 
     # config
@@ -264,7 +284,10 @@ def train(task: Task | None = None):
         np.save(WORK_DIR / "sample_output.npy", output_array)
         task.outputs["sample_input"] = str(WORK_DIR / "sample_input.npy")
         task.outputs["sample_output"] = str(WORK_DIR / "sample_output.npy")
-        task.outputs["cover_image"] = create_cover_image(input_array, output_array)
+        task.outputs["cover_image"] = create_cover_image(
+            input_array,
+            output_array,
+        )
 
         # get model specs for bmz export
         task.outputs["model_specs"] = get_model_specs(careamist)

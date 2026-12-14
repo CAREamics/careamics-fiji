@@ -85,7 +85,7 @@ public class N2V extends DynamicCommand implements Initializable {
             plugin.run();
         }
 	}
-    
+
     @Override
     public void run() {
         // logging panel
@@ -402,15 +402,15 @@ public class N2V extends DynamicCommand implements Initializable {
         } else {
             logger.warn("No cover image was provided.");
         }
-        
+
         // python environment
         if (this.apposeEnv == null) {
             this.apposeEnv = createEnvironment();
         }
-        
+
         // get the export script
         final String exportScript = getExportScript();
-        
+
         // export the model
         try (Service python = this.apposeEnv.python()) {
             apposeTask = python.task(exportScript, exportData);
